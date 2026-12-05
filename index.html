@@ -90,11 +90,15 @@
 </div>
 
 <script>
-  // Pause other tracks when one starts playing
-  const players = document.querySelectorAll('audio');
-  players.forEach(p => {
+  // Pause other tracks when one starts playing, and auto-play the next track when one ends
+  const players = [...document.querySelectorAll('audio')];
+  players.forEach((p, i) => {
     p.addEventListener('play', () => {
       players.forEach(o => { if (o !== p) o.pause(); });
+    });
+    p.addEventListener('ended', () => {
+      const next = players[i + 1];
+      if (next) next.play();
     });
   });
 </script>
